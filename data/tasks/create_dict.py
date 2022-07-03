@@ -1,7 +1,7 @@
 import csv
 import json
 countries = {}
-with open(r'data\raw\countries_codes_and_coordinates.csv', newline='') as csvfile:
+with open('data/raw/countries_codes_and_coordinates.csv', newline='') as csvfile:
     reader = csv.DictReader(csvfile, delimiter='"', quotechar='|')
     for row in reader:
         alpha2 = row["Alpha-2 code"]
@@ -12,5 +12,5 @@ with open(r'data\raw\countries_codes_and_coordinates.csv', newline='') as csvfil
             "lat" : float(lat),
             "iso" : alpha2
         }
-with open('data\parsed\.json', 'w') as f:
+with open('data/parsed/.json', 'w') as f:
     json.dump(countries, f)

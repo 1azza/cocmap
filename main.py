@@ -2,11 +2,11 @@ import requests
 import folium
 import json
 
-with open('data\parsed\.json', 'r') as f:
+with open('data/parsed/.json', 'r') as f:
     countries = json.load(f)
 for country in countries:
     data = requests.get(
-        f'http://api.worldbank.org/v2/country/{}/indicator/MS.MIL.XPND.GD.ZS?format=json&date=2013')
+        f'http://api.worldbank.org/v2/country/{country}/indicator/MS.MIL.XPND.GD.ZS?format=json&date=2013')
     print(data)
     
 data = data.json()
